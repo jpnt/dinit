@@ -239,7 +239,12 @@ int main(int argc, char **argv)
 
     int socknum = -1;
     cpbuffer_t rbuffer;
-    signal(SIGPIPE, SIG_IGN);
+
+    struct sigaction sa;
+    sa.sa_handler = SIG_IGN;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGPIPE, &sa, nullptr);
 
     service_dir_pathlist service_dir_paths;
     std::vector<std::string> service_dir_strs; // storage if needed for service_dir_paths

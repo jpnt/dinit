@@ -193,8 +193,17 @@ int dinit_monitor_main(int argc, char **argv)
     sigprocmask(SIG_SETMASK, nullptr, &signal_mask);
     sigaddset(&signal_mask, SIGCHLD);
     sigprocmask(SIG_SETMASK, &signal_mask, nullptr);
-    signal(SIGPIPE, SIG_IGN);
-    signal(SIGCHLD, sigchld_handler);
+
+    struct sigaction sa;
+    sa.sa_handler = SIG_IGN;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGPIPE, &sa, nullptr);
+
+    sa.sa_handler = sigchld_handler;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGCHLD, &sa, nullptr);
 
     // Locate control socket
     if (! control_socket_str.empty()) {

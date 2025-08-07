@@ -357,7 +357,11 @@ int main(int argc, char **argv)
         return 1;
     }
 
-    signal(SIGPIPE, SIG_IGN);
+    struct sigaction sa;
+    sa.sa_handler = SIG_IGN;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(SIGPIPE, &sa, nullptr);
     
     int socknum = -1;
     
