@@ -109,7 +109,11 @@ inline sigjmp_buf &get_sigreceive_jmpbuf()
 
 inline void unprep_signal(int signo)
 {
-    signal(signo, SIG_DFL);
+    struct sigaction sa;
+    sa.sa_handler = SIG_DFL;
+    sigemptyset(&sa.sa_mask);
+    sa.sa_flags = 0;
+    sigaction(signo, &sa, nullptr);
 }
 
 inline siginfo_t * get_siginfo()
